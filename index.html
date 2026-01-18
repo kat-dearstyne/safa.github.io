@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABC - Open Source Project</title>
+    <title>Safa - Open Source Project</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -12,78 +15,139 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #5FA428 0%, #488E27 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.7;
+            color: #1a1a2e;
+            background: linear-gradient(135deg, #5FA428 0%, #488E27 50%, #3d7a20 100%);
             min-height: 100vh;
-            padding: 20px;
+            padding: 40px 20px;
         }
 
         .container {
             max-width: 900px;
             margin: 0 auto;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
             overflow: hidden;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         header {
-            background: linear-gradient(135deg, #5FA428 0%, #488E27 100%);
+            background: linear-gradient(135deg, #2d4a1c 0%, #1e3312 100%);
             color: white;
-            padding: 60px 40px;
+            padding: 80px 40px;
             text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.3; }
         }
 
         h1 {
-            font-size: 3em;
-            margin-bottom: 10px;
-            font-weight: 700;
+            font-size: 4em;
+            margin-bottom: 15px;
+            font-weight: 800;
+            letter-spacing: -2px;
+            position: relative;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
         }
 
         .subtitle {
-            font-size: 1.2em;
-            opacity: 0.9;
+            font-size: 1.3em;
+            color: white;
+            font-weight: 500;
+            position: relative;
         }
 
         .content {
-            padding: 40px;
+            padding: 50px;
         }
 
         section {
-            margin-bottom: 40px;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f8fff5 0%, #f0f9e8 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(95, 164, 40, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(95, 164, 40, 0.15);
         }
 
         h2 {
             color: #488E27;
             margin-bottom: 20px;
-            font-size: 2em;
-            border-bottom: 3px solid #5FA428;
-            padding-bottom: 10px;
+            font-size: 1.8em;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            width: 5px;
+            height: 30px;
+            background: linear-gradient(135deg, #5FA428 0%, #488E27 100%);
+            border-radius: 3px;
         }
 
         p {
             margin-bottom: 15px;
             font-size: 1.1em;
-            color: #555;
+            color: #4a4a6a;
         }
 
         .cta-buttons {
             display: flex;
-            gap: 20px;
+            gap: 16px;
             margin-top: 30px;
             flex-wrap: wrap;
         }
 
         .btn {
-            display: inline-block;
-            padding: 15px 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 32px;
             text-decoration: none;
-            border-radius: 8px;
+            border-radius: 12px;
             font-weight: 600;
-            font-size: 1.1em;
-            transition: all 0.3s ease;
+            font-size: 1.05em;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             text-align: center;
             flex: 1;
             min-width: 200px;
@@ -92,12 +156,12 @@
         .btn-primary {
             background: linear-gradient(135deg, #5FA428 0%, #488E27 100%);
             color: white;
-            box-shadow: 0 4px 15px rgba(95, 164, 40, 0.4);
+            box-shadow: 0 4px 20px rgba(95, 164, 40, 0.4);
         }
 
         .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(95, 164, 40, 0.6);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(95, 164, 40, 0.5);
         }
 
         .btn-secondary {
@@ -107,40 +171,47 @@
         }
 
         .btn-secondary:hover {
-            background: #488E27;
+            background: linear-gradient(135deg, #5FA428 0%, #488E27 100%);
             color: white;
-            transform: translateY(-2px);
-        }
-
-        .info-box {
-            background: #f8f9fa;
-            border-left: 4px solid #5FA428;
-            padding: 20px;
-            margin: 20px 0;
-            border-radius: 4px;
-        }
-
-        .info-box h3 {
-            color: #488E27;
-            margin-bottom: 10px;
+            border-color: transparent;
+            transform: translateY(-3px);
         }
 
         ul {
-            margin-left: 20px;
-            margin-top: 15px;
+            margin-left: 10px;
+            margin-top: 20px;
+            list-style: none;
         }
 
         li {
-            margin-bottom: 10px;
-            color: #555;
+            margin-bottom: 14px;
+            color: #4a4a6a;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1.05em;
+        }
+
+        li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 10px;
+            height: 10px;
+            background: linear-gradient(135deg, #5FA428 0%, #488E27 100%);
+            border-radius: 50%;
         }
 
         footer {
-            background: #f8f9fa;
-            padding: 30px 40px;
+            background: linear-gradient(135deg, #2d4a1c 0%, #1e3312 100%);
+            padding: 40px;
             text-align: center;
-            color: #666;
-            border-top: 1px solid #e9ecef;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
         }
 
         .highlight {
@@ -148,20 +219,51 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            font-weight: 700;
+        }
+
+        a {
+            color: #488E27;
             font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        a:hover {
+            border-bottom-color: #5FA428;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
         }
 
         @media (max-width: 768px) {
+            body {
+                padding: 20px 15px;
+            }
+
             h1 {
-                font-size: 2em;
+                font-size: 2.5em;
             }
 
             .content {
+                padding: 25px;
+            }
+
+            section {
                 padding: 20px;
             }
 
             header {
-                padding: 40px 20px;
+                padding: 50px 25px;
             }
 
             .cta-buttons {
@@ -171,50 +273,103 @@
             .btn {
                 width: 100%;
             }
+
+            h2 {
+                font-size: 1.5em;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>ABC</h1>
+            <h1>Safa</h1>
             <p class="subtitle">Open Source Collaborative Development Platform</p>
         </header>
 
         <div class="content">
             <section>
-                <h2>Overview</h2>
+                <h2>The App</h2>
                 <p>
-                    This is the <span class="highlight">ABC dataset</span>, providing software artifacts for the ABC project.
-                    This powerful tool enables you to:
+                    <span class="highlight">Safa</span> is an automated traceability and requirements management tool
+                    that uses Generative AI to reverse engineer requirements, tests, and other artifacts from code.
+                    Features include trace-link prediction, requirements generation, project summarization, and AI-powered project chat.
                 </p>
-                <ul>
-                    <li>Create new projects with ease</li>
-                    <li>Generate links between project components</li>
-                    <li>Generate comprehensive documentation from your projects</li>
-                    <li>Manage trace links and artifacts collaboratively</li>
-                </ul>
-
                 <div class="cta-buttons">
-                    <a href="https://github.com/thearod5/abc.github.io/releases/download/v1.0.0/SAFA_V2-1.0.0.zip"
-                       class="btn btn-primary" download>
-                        📦 Download ABC v1.0.0 (82 KB)
+                    <a href="https://nd-safa.ai"
+                       class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                        Launch Safa
+                    </a>
+                    <a href="https://nd-safa.ai/demo"
+                       class="btn btn-secondary" target="_blank" rel="noopener noreferrer">
+                        Try Demo
                     </a>
                 </div>
             </section>
 
             <section>
-                <h2>Collaborative Change Management</h2>
+                <h2>Codebase</h2>
+                <p>
+                    The <span class="highlight">Safa codebase</span> is the open-source implementation of the Safa application.
+                    It includes over 2,000 source files across TypeScript, Vue, Java, and Python, spanning the front-end client,
+                    back-end server, and generative AI service.
+                </p>
+                <div class="cta-buttons">
+                    <a href="https://github.com/ND-SAFA/SAFA"
+                       class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                        View on GitHub
+                    </a>
+                </div>
+            </section>
+
+            <section>
+                <h2>Dataset</h2>
+                <p>
+                    The <span class="highlight">Safa dataset</span> contains the requirements and trace links
+                    created during the development of Safa. This includes functional requirements, non-functional requirements,
+                    design constraints, features, and epics with manually constructed trace links between them.
+                </p>
+                <ul>
+                    <li>357 functional requirements with trace links to code</li>
+                    <li>91 features organized into 41 epics</li>
+                    <li>45 design constraints for AI components</li>
+                    <li>End-to-end traceability from requirements to implementation</li>
+                </ul>
+                <div class="cta-buttons">
+                    <a href="https://github.com/thearod5/abc.github.io/releases/download/v1.0.0/SAFA_V2-1.0.0.zip"
+                       class="btn btn-primary" download>
+                        Download Dataset <span class="badge">82 KB</span>
+                    </a>
+                </div>
+            </section>
+
+            <section>
+                <h2>Research Paper</h2>
+                <p>
+                    The dataset and traceability patterns are described in our paper
+                    <span class="highlight">"Real-World Traceability Patterns for Generative AI Systems"</span>,
+                    presented at RAISE '26. The paper documents four key challenges in specifying requirements
+                    for AI components and presents reusable traceability patterns for addressing them.
+                </p>
+                <div class="cta-buttons">
+                    <a href="docs/RAISE_26.pdf"
+                       class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+                        Read the Paper
+                    </a>
+                </div>
+            </section>
+
+            <section>
+                <h2>Contribute</h2>
                 <p>
                     This project is designed for <span class="highlight">collaborative feedback</span>.
-                    Once you've made modifications to the ABC project, you can download
-                    the state of your project and submit your changes for review to be approved into the published dataset.
+                    If you identify missing trace links or errors in the dataset, you can submit changes for review
+                    to be incorporated into the published dataset.
                 </p>
                 <p>
                     For more details, visit our <a href="https://nd-safa.notion.site/ABC-Public-Page-28fdfde3f80d8021bc00ec1615a9bae2?pvs=74"
-                       target="_blank" rel="noopener noreferrer" style="color: #488E27; font-weight: 600;">Notion page</a>.
+                       target="_blank" rel="noopener noreferrer">Notion page</a>.
                 </p>
-
                 <div class="cta-buttons">
                     <a href="https://nd-safa.notion.site/290dfde3f80d80649555dbb5a22cdbe9?pvs=105"
                        class="btn btn-primary" target="_blank" rel="noopener noreferrer">
@@ -229,8 +384,8 @@
         </div>
 
         <footer>
-            <p>&copy; 2025 ABC Project. Open Source Collaborative Development.</p>
-            <p style="margin-top: 10px; font-size: 0.9em;">
+            <p>&copy; 2025 Safa Project. Open Source Collaborative Development.</p>
+            <p style="font-size: 0.9em;">
                 Questions? Visit our Notion page or check the GitHub repository for more information.
             </p>
         </footer>
